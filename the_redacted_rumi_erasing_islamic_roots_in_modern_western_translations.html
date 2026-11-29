@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Redacted Rumi: Erasing Islamic Roots in Modern Western Translations</title>
+
+  <!-- Google Fonts: EB Garamond (headings & prose), IBM Plex Mono (stamps, labels & nav), Noto Naskh Arabic (RTL Persian) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Archival Zine Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F0',
+            cream: '#F3ECE0',
+            creamDark: '#E8DEC9',
+            ink: '#1A1A1A',
+            inkMuted: '#4D4740',
+            crimson: '#B91C1C',
+            crimsonDark: '#8F1515',
+            crimsonSoft: '#FDECEC',
+            gold: '#9A7B3E',
+            goldDark: '#6E5524',
+            goldSoft: '#F6EFE0',
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'Garamond', 'Georgia', 'Times New Roman', 'serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+            persian: ['"Noto Naskh Arabic"', '"Amiri"', 'Tahoma', 'serif'],
+          },
+          boxShadow: {
+            zine: '4px 4px 0px rgba(26, 26, 26, 0.12)',
+            zineCrimson: '4px 4px 0px rgba(185, 28, 28, 0.18)',
+            card: '0 2px 10px rgba(26, 26, 26, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal Archival Styling: SVG Paper Grain, Rubber Stamps, Red-Pen Highlights, Scroll-Spy & Print -->
+  <style>
+    :root {
+      --paper-bg: #FAF6F0;
+      --ink-color: #1A1A1A;
+    }
+
+    html {
+      scroll-padding-top: 4.75rem;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-color);
+      font-family: "EB Garamond", Garamond, Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Inline SVG Archival Paper Grain Overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Editorial Tilted Rubber Stamp */
+    .rubber-stamp {
+      display: inline-block;
+      border: 2px solid currentColor;
+      padding: 0.18rem 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      border-radius: 3px;
+      box-shadow: inset 0 0 0 1px currentColor;
+      opacity: 0.92;
+    }
+
+    /* Active Scroll-Spy Nav Link Highlight */
+    .nav-link {
+      position: relative;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-link.is-active {
+      color: #B91C1C;
+      font-weight: 600;
+      background-color: rgba(185, 28, 28, 0.08);
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+
+    /* Interactive Red-Pen Redacted Phrase (Coleman Barks) */
+    .phrase-redacted {
+      display: inline;
+      background-color: rgba(185, 28, 28, 0.1);
+      color: #8F1515;
+      border-bottom: 2px dashed #B91C1C;
+      padding: 0.04rem 0.28rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: line-through;
+      text-decoration-color: rgba(185, 28, 28, 0.7);
+      text-decoration-thickness: 1.5px;
+      text-align: left;
+    }
+    .phrase-redacted:hover,
+    .phrase-redacted:focus-visible {
+      background-color: rgba(185, 28, 28, 0.2);
+      outline: 2px solid #B91C1C;
+      outline-offset: 2px;
+    }
+    .phrase-redacted.is-active {
+      background-color: #B91C1C;
+      color: #FAF6F0;
+      border-bottom-color: #8F1515;
+      text-decoration-color: rgba(250, 246, 240, 0.85);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.28);
+    }
+
+    /* Interactive Restored Islamic Phrase (Gamard & Farhadi) */
+    .phrase-restored {
+      display: inline;
+      background-color: rgba(154, 123, 62, 0.14);
+      color: #6E5524;
+      border-bottom: 2px solid #9A7B3E;
+      padding: 0.04rem 0.28rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-weight: 600;
+      text-align: left;
+    }
+    .phrase-restored:hover,
+    .phrase-restored:focus-visible {
+      background-color: rgba(154, 123, 62, 0.26);
+      outline: 2px solid #9A7B3E;
+      outline-offset: 2px;
+    }
+    .phrase-restored.is-active {
+      background-color: #9A7B3E;
+      color: #FAF6F0;
+      border-bottom-color: #6E5524;
+      box-shadow: 0 2px 6px rgba(154, 123, 62, 0.3);
+    }
+
+    /* Deleted-in-Barks Redaction Bar */
+    .redaction-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: #1A1A1A;
+      color: #FAF6F0;
+      border: 1.5px dashed #B91C1C;
+      padding: 0.22rem 0.65rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .redaction-bar-btn:hover,
+    .redaction-bar-btn:focus-visible,
+    .redaction-bar-btn.is-active {
+      background-color: #B91C1C;
+      border-color: #8F1515;
+      color: #FAF6F0;
+      outline: 2px solid #B91C1C;
+      outline-offset: 2px;
+    }
+
+    /* Chicago Manual of Style 18th Edition Hanging Indent */
+    .chicago-entry {
+      padding-left: 2rem;
+      text-indent: -2rem;
+    }
+
+    /* Smooth Dossier Entry Transition */
+    @keyframes dossierFade {
+      from {
+        opacity: 0.35;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .dossier-animate {
+      animation: dossierFade 0.22s ease-out;
+    }
+
+    /* Dedicated Print Stylesheet: Prints ONLY the 2-Page Essay + Bibliography in EB Garamond 12pt with 1-inch margins */
+    @media print {
+      @page {
+        margin: 1in;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-family: "EB Garamond", Garamond, Georgia, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.55 !important;
+      }
+      .paper-grain::before,
+      header,
+      footer,
+      .no-print,
+      #section-01,
+      #section-02,
+      #section-03,
+      #section-04,
+      #section-05 {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #section-06,
+      #section-07 {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 0 1.25rem 0 !important;
+        border: none !important;
+      }
+      #essay-drawer {
+        display: block !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      #essay-container,
+      #essay-sheet,
+      #bibliography-card {
+        background: #FFFFFF !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      #essay-sheet h3 {
+        font-size: 14pt !important;
+        margin-bottom: 12pt !important;
+      }
+      #essay-sheet p,
+      #bibliography-list li {
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+        color: #000000 !important;
+      }
+      .essay-paragraph {
+        text-indent: 0.5in;
+        margin-bottom: 10pt;
+      }
+      #section-07 {
+        page-break-before: auto;
+        margin-top: 18pt !important;
+      }
+      #section-07 h2 {
+        font-size: 14pt !important;
+        margin-bottom: 10pt !important;
+      }
+      a {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="paper-grain antialiased selection:bg-crimson selection:text-paper">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR (ONLY BRAND MARK + 7 SECTION LINKS)         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-ink/20 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <!-- Compact Brand Mark -->
+      <a
+        href="#section-01"
+        class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-crimson rounded shrink-0"
+      >
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-widest px-2 py-0.5 bg-crimson text-paper rounded-sm -rotate-2 group-hover:rotate-0 transition-transform">
+          ZINE
+        </span>
+        <span class="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-ink">
+          THE REDACTED RUMI
+        </span>
+      </a>
+
+      <!-- Desktop Navigation: All 7 Sections Including Section 01 -->
+      <nav aria-label="Zine sections" class="hidden lg:flex items-center flex-wrap gap-1.5 font-mono text-[11px] uppercase tracking-wider text-inkMuted">
+        <a href="#section-01" data-section="section-01" class="nav-link is-active px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">01 Cover</a>
+        <a href="#section-02" data-section="section-02" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">02 Context</a>
+        <a href="#section-03" data-section="section-03" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">03 Poem I</a>
+        <a href="#section-04" data-section="section-04" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">04 Poem II</a>
+        <a href="#section-05" data-section="section-05" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">05 Legibility</a>
+        <a href="#section-06" data-section="section-06" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">06 Essay</a>
+        <a href="#section-07" data-section="section-07" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">07 Sources</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle section navigation menu"
+        class="lg:hidden inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider px-3 py-2 rounded border border-ink/25 bg-cream text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
+      >
+        <span id="mobile-menu-label">Sections</span>
+        <svg id="mobile-menu-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Mobile Navigation Drawer (All 7 Section Links) -->
+    <nav
+      id="mobile-nav-drawer"
+      aria-label="Mobile section navigation"
+      class="hidden lg:hidden border-t border-ink/15 bg-cream/95 px-4 py-3"
+    >
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs uppercase tracking-wider text-inkMuted">
+        <a href="#section-01" data-section="section-01" class="nav-link mobile-nav-link is-active px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">01 Cover</a>
+        <a href="#section-02" data-section="section-02" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">02 Context</a>
+        <a href="#section-03" data-section="section-03" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">03 Poem I</a>
+        <a href="#section-04" data-section="section-04" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">04 Poem II</a>
+        <a href="#section-05" data-section="section-05" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">05 Legibility</a>
+        <a href="#section-06" data-section="section-06" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">06 Essay</a>
+        <a href="#section-07" data-section="section-07" class="nav-link mobile-nav-link col-span-2 sm:col-span-2 px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">07 Sources</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subtle Inline Confirmation Toast (Zero alert() usage) -->
+  <div
+    id="status-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden bg-ink text-paper font-mono text-xs px-4 py-3 rounded shadow-zine border border-gold/60 max-w-xs no-print"
+  ></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01: COVER / HERO                                            -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 pt-8 pb-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 01 // COVER &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-01" class="pb-12 sm:pb-16">
+      <div class="relative bg-cream border border-ink/25 rounded-md p-6 sm:p-10 lg:p-14 shadow-zine overflow-hidden">
+        <!-- Tilted Crimson Rubber Stamp -->
+        <div class="mb-5 sm:mb-0 sm:absolute sm:top-7 sm:right-8">
+          <span class="rubber-stamp font-mono text-[11px] sm:text-xs text-crimson -rotate-6">
+            ARCHIVE COPY // DEC 2026
+          </span>
+        </div>
+
+        <!-- Editorial Folio Tag -->
+        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-crimson font-semibold mb-3">
+          SECTION 01 &bull; INTERACTIVE DIGITAL ZINE
+        </p>
+
+        <!-- Masthead Title -->
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ink leading-[1.04] mb-4">
+          THE <span class="text-crimson line-through decoration-crimson/85 decoration-[3px]">REDACTED</span> RUMI
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="font-serif italic text-xl sm:text-2xl lg:text-[1.7rem] text-inkMuted max-w-3xl leading-snug mb-8">
+          Erasing Islamic Roots in Modern Western Translations of Sufi Poetry
+        </p>
+
+        <!-- Archival Research Question Box -->
+        <div class="bg-paper border-2 border-dashed border-ink/35 rounded p-5 sm:p-7 max-w-4xl shadow-card mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-crimson font-semibold">
+              ARCHIVAL DOSSIER // RESEARCH QUESTION
+            </span>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-goldDark bg-goldSoft border border-gold/40 px-2.5 py-0.5 rounded-sm">
+              QUATRAINS 395/1314 &amp; 81
+            </span>
+          </div>
+          <blockquote class="font-serif text-xl sm:text-2xl font-medium text-ink leading-relaxed">
+            “How have modern ‘Western’ translations/interpretations of Sufi poetry erased its Islamic roots, and what does this process reveal about the ‘Western’ consumption of Muslim spirituality?”
+          </blockquote>
+        </div>
+
+        <!-- Opening Hook -->
+        <div class="border-l-4 border-crimson pl-5 py-1 mb-8 max-w-4xl">
+          <p class="font-serif text-lg sm:text-xl text-ink/90 leading-relaxed">
+            Jalal al-Din Rumi is routinely celebrated as one of the best-selling poets in the United States—quoted on greeting cards, wellness blogs, and wedding vows. Yet beneath that commercial ubiquity lies a systematic redaction: the Rumi consumed in the modern West has been stripped of his Muslim identity, his deep Qur’anic literacy, and his vocation as a 13th-century Hanafi jurist. This digital zine restores the margins that popular Western versions crossed out.
+          </p>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-5 border-t border-ink/15 font-mono text-xs">
+          <div class="bg-paper/80 border border-ink/15 rounded p-3.5">
+            <span class="block text-[10px] uppercase tracking-widest text-crimson font-semibold mb-1">AUTHORS</span>
+            <span class="text-ink font-medium">Dash, Jagrit, Fox, Carly</span>
+          </div>
+          <div class="bg-paper/80 border border-ink/15 rounded p-3.5">
+            <span class="block text-[10px] uppercase tracking-widest text-crimson font-semibold mb-1">COURSE</span>
+            <span class="text-ink font-medium">Islamic Studies Final Project</span>
+          </div>
+          <div class="bg-paper/80 border border-ink/15 rounded p-3.5">
+            <span class="block text-[10px] uppercase tracking-widest text-crimson font-semibold mb-1">FORMAT</span>
+            <span class="text-ink font-medium">Interactive Digital Zine &amp; 2-Page Academic Write-Up</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: THE MECHANISM OF ERASURE (CONTEXT & THEORY)             -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 02 // CONTEXT &amp; THEORY &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-02" class="py-10 sm:py-14">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
+            SECTION 02 — HISTORICAL &amp; THEORETICAL CONTEXT
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">
+            The Mechanism of Erasure
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-inkMuted max-w-md">
+          Three foundational pillars explaining how a Muslim scholar became a de-Islamized Western icon.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Index Card A -->
+        <article class="bg-cream border border-ink/20 rounded-md p-6 shadow-zine flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed border-ink/25 pb-3 mb-4">
+              <span class="font-mono text-2xl font-bold text-crimson">01</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-inkMuted">HISTORICAL IDENTITY</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">
+              Who Rumi Actually Was
+            </h3>
+            <p class="font-serif text-lg text-ink/90 leading-relaxed">
+              Jalal al-Din Rumi (1207–1273) was a rigorous 13th-century Hanafi jurist, theologian, and Qur’anic scholar in Konya whose poetry functioned as esoteric commentary on divine revelation—not generic, boundaryless mysticism detached from Islamic law.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/15 font-mono text-xs text-goldDark">
+            Citation: (Lewis 2000)
+          </div>
+        </article>
+
+        <!-- Index Card B -->
+        <article class="bg-cream border border-ink/20 rounded-md p-6 shadow-zine flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed border-ink/25 pb-3 mb-4">
+              <span class="font-mono text-2xl font-bold text-crimson">02</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-inkMuted">THE TRANSLATION PROCESS</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">
+              Who Coleman Barks Is
+            </h3>
+            <p class="font-serif text-lg text-ink/90 leading-relaxed">
+              Coleman Barks is an American poet who does not read or speak Persian. Working from older literal scholarly translations (such as R. A. Nicholson and John Moyne), he reworks Rumi into free American verse—openly writing without literal faithfulness to historical or Islamic context.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/15 font-mono text-xs text-goldDark">
+            Citation: (Ali 2017)
+          </div>
+        </article>
+
+        <!-- Index Card C -->
+        <article class="bg-cream border border-ink/20 rounded-md p-6 shadow-zine flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed border-ink/25 pb-3 mb-4">
+              <span class="font-mono text-2xl font-bold text-crimson">03</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-inkMuted">CULTURAL CONSUMPTION</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink mb-3">
+              Why the West Consumes It
+            </h3>
+            <p class="font-serif text-lg text-ink/90 leading-relaxed">
+              This erasure reflects a politics of appropriation: modern Western audiences crave the emotional ecstasy of Sufi love (<em>‘ishq</em>) while stripping away Islamic law (<em>Sharia</em>), bodily ritual discipline, and Muslim identity—especially in a post-9/11 cultural climate.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-ink/15 font-mono text-xs text-goldDark">
+            Citation: (Safi 2018; Cihan-Artun 2015)
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: INTERACTIVE POEM LAB I — "THE FIELD" (QUATRAIN 395/1314)-->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 03 // POEM LAB I &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-03" class="py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
+            SECTION 03 — INTERACTIVE POEM LAB I
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">
+            “The Field” (Quatrain 395 / 1314)
+          </h2>
+          <p class="font-mono text-xs text-goldDark mt-1">
+            Divan-e Shams, Quatrain No. 395 (Foruzanfar) / No. 1314 (Gamard &amp; Farhadi 2008, p. 407) &mdash; Erasing Islamic Theology
+          </p>
+        </div>
+
+        <!-- 3-Mode Interactive Comparison Switcher -->
+        <div
+          class="inline-flex flex-wrap rounded border border-ink/25 bg-cream p-1 gap-1 self-start lg:self-auto"
+          role="group"
+          aria-label="Poem I comparison display mode"
+          data-poem-modes="poem1"
+        >
+          <button
+            type="button"
+            data-mode="redacted"
+            aria-pressed="false"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
+          >
+            Redacted Western (Barks)
+          </button>
+          <button
+            type="button"
+            data-mode="side-by-side"
+            aria-pressed="true"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer bg-ink text-paper font-semibold"
+          >
+            Side-by-Side
+          </button>
+          <button
+            type="button"
+            data-mode="restored"
+            aria-pressed="false"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
+          >
+            Restored Islamic (Gamard &amp; Farhadi)
+          </button>
+        </div>
+      </div>
+
+      <!-- Verified Persian Script Box + Transliteration Toggle -->
+      <div class="bg-goldSoft/85 border border-gold/45 rounded-md p-5 sm:p-6 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-goldDark font-semibold">
+            ORIGINAL PERSIAN TEXT (RTL &bull; NOTO NASKH ARABIC)
+          </span>
+          <button
+            type="button"
+            class="translit-toggle-btn font-mono text-xs px-3 py-1.5 rounded border border-gold text-goldDark bg-paper hover:bg-gold hover:text-paper transition-colors cursor-pointer"
+            data-target="translit-poem1"
+            aria-expanded="false"
+          >
+            Show Transliteration
+          </button>
+        </div>
+
+        <div dir="rtl" lang="fa" class="font-persian text-xl sm:text-2xl lg:text-[1.7rem] text-ink leading-[2.15] text-right">
+          <p>از کفر و ز اسلام برون صحراییست</p>
+          <p>ما را به میان آن فضا سوداییست</p>
+          <p>عارف چو بدان رسید سر را بنهد</p>
+          <p>نه کفر و نه اسلام و نه آنجا جاییست</p>
+        </div>
+
+        <div id="translit-poem1" class="hidden mt-4 pt-4 border-t border-dashed border-gold/45 font-mono text-xs sm:text-sm text-inkMuted leading-relaxed">
+          <p class="italic">az kufr-o ze-islām berūn sahrā'īst</p>
+          <p class="italic">mā rā be-miyān-e ān fazā sawdā'īst</p>
+          <p class="italic">‘āref cho bed-ān resīd sar-rā be-neh-ad</p>
+          <p class="italic">nay kufr-o na islām-o na ānjā jā'īst</p>
+        </div>
+      </div>
+
+      <!-- Interactive Red-Pen Prompt -->
+      <p class="font-mono text-xs text-crimson mb-4 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-crimson shrink-0"></span>
+        <span>CLICK ANY HIGHLIGHTED PHRASE BELOW TO SYNC AND INSPECT THE ERASED ISLAMIC TERM IN THE MARGIN ANNOTATION DOSSIER.</span>
+      </p>
+
+      <!-- Poem Comparison Columns + Adjacent Margin Annotation Dossier -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div id="poem1-grid" class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Coleman Barks Pane -->
+          <div data-pane="redacted" class="bg-paper border-2 border-crimson/35 rounded-md p-5 sm:p-6 shadow-zineCrimson flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4 pb-3 border-b border-dashed border-crimson/30">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold block">
+                    REDACTED WESTERN VERSION
+                  </span>
+                  <h3 class="font-serif text-xl font-bold text-ink">Coleman Barks</h3>
+                  <p class="font-mono text-[11px] text-inkMuted">The Essential Rumi (1995, p. 36)</p>
+                </div>
+                <span class="rubber-stamp font-mono text-[10px] text-crimson rotate-3 shrink-0">
+                  REDACTED
+                </span>
+              </div>
+
+              <div class="font-serif text-xl leading-[1.9] text-ink space-y-1.5">
+                <p>
+                  “Out beyond ideas of
+                  <button type="button" class="phrase-redacted is-active" data-poem="poem1" data-note="0">wrongdoing and rightdoing</button>,
+                </p>
+                <p>
+                  <button type="button" class="phrase-redacted" data-poem="poem1" data-note="1">there is a field</button>.
+                  I’ll meet you there.
+                </p>
+                <p>
+                  <button type="button" class="phrase-redacted" data-poem="poem1" data-note="2">When the soul lies down in that grass</button>,
+                </p>
+                <p>the world is too full to talk about.</p>
+                <p>
+                  <button type="button" class="phrase-redacted" data-poem="poem1" data-note="3">Ideas, language, even the phrase each other</button>
+                </p>
+                <p>doesn’t make any sense.”</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-crimson/20 font-mono text-[11px] text-crimson">
+              Red-pen audit: Replaces Islamic theological terms and prostration with secular pastoral imagery.
+            </div>
+          </div>
+
+          <!-- Gamard & Farhadi Pane -->
+          <div data-pane="restored" class="bg-cream border-2 border-gold/55 rounded-md p-5 sm:p-6 shadow-zine flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4 pb-3 border-b border-dashed border-gold/40">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-goldDark font-semibold block">
+                    RESTORED ISLAMIC TRANSLATION
+                  </span>
+                  <h3 class="font-serif text-xl font-bold text-ink">Gamard &amp; Farhadi</h3>
+                  <p class="font-mono text-[11px] text-inkMuted">The Quatrains of Rumi (2008, No. 1314, p. 407)</p>
+                </div>
+                <span class="rubber-stamp font-mono text-[10px] text-goldDark -rotate-3 shrink-0">
+                  RESTORED
+                </span>
+              </div>
+
+              <div class="font-serif text-xl leading-[1.9] text-ink space-y-1.5">
+                <p>
+                  “Beyond
+                  <button type="button" class="phrase-restored is-active" data-poem="poem1" data-note="0">Islam and unbelief</button>
+                  there is
+                  <button type="button" class="phrase-restored" data-poem="poem1" data-note="1">a ‘desert plain.’</button>
+                </p>
+                <p>
+                  For us, there is a ‘yearning’ in the midst of that expanse.
+                </p>
+                <p>
+                  <button type="button" class="phrase-restored" data-poem="poem1" data-note="2">The knower (of God) who reaches that (plain) will prostrate (in prayer)</button>,
+                </p>
+                <p>
+                  (For) there is
+                  <button type="button" class="phrase-restored" data-poem="poem1" data-note="3">neither Islam nor unbelief, nor any ‘where’ (in) that place</button>.”
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-gold/30 font-mono text-[11px] text-goldDark">
+              Archival note: Preserves the 4-line Persian rubā‘ī structure and Sufi theological terminology.
+            </div>
+          </div>
+        </div>
+
+        <!-- Adjacent Margin Annotation Dossier (Poem 1) -->
+        <aside class="xl:col-span-5 bg-paper border-2 border-ink/25 rounded-md p-5 sm:p-6 shadow-zine" aria-live="polite">
+          <div class="flex items-center justify-between border-b border-dashed border-ink/25 pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">
+              MARGIN ANNOTATION DOSSIER
+            </span>
+            <span id="poem1-dossier-counter" class="font-mono text-xs text-inkMuted">
+              NOTE 01 / 04
+            </span>
+          </div>
+
+          <!-- Quick Annotation Tabs -->
+          <div class="flex flex-wrap gap-1.5 mb-5" role="tablist" aria-label="Poem I margin annotations">
+            <button type="button" role="tab" aria-selected="true" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-crimson text-paper border-crimson" data-poem="poem1" data-note="0">01. Kufr &amp; Islām</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem1" data-note="1">02. Sahrā’īst</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem1" data-note="2">03. ‘Āref &amp; Prayer</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem1" data-note="3">04. Lā-makān</button>
+          </div>
+
+          <!-- Dynamic Dossier Content -->
+          <div id="poem1-dossier-body" class="space-y-4"></div>
+
+          <!-- Prev / Next Dossier Controls -->
+          <div class="flex items-center justify-between pt-4 mt-5 border-t border-ink/15">
+            <button type="button" class="dossier-step font-mono text-xs text-inkMuted hover:text-crimson cursor-pointer py-1.5 px-2.5 rounded hover:bg-cream transition-colors" data-poem="poem1" data-dir="-1">
+              &larr; Prev Note
+            </button>
+            <button type="button" class="dossier-step font-mono text-xs font-semibold text-crimson hover:text-crimsonDark cursor-pointer py-1.5 px-2.5 rounded hover:bg-crimsonSoft transition-colors" data-poem="poem1" data-dir="1">
+              Next Note &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: INTERACTIVE POEM LAB II — "KNEEL AND KISS THE GROUND"   -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 04 // POEM LAB II &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-04" class="py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
+            SECTION 04 — INTERACTIVE POEM LAB II
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">
+            “Kneel and Kiss the Ground” (Quatrain 81)
+          </h2>
+          <p class="font-mono text-xs text-goldDark mt-1">
+            Divan-e Shams, Quatrain No. 81 (Gamard &amp; Farhadi 2008) &mdash; Erasing Islamic Ritual Prayer &amp; Sacred Space
+          </p>
+        </div>
+
+        <!-- 3-Mode Interactive Comparison Switcher -->
+        <div
+          class="inline-flex flex-wrap rounded border border-ink/25 bg-cream p-1 gap-1 self-start lg:self-auto"
+          role="group"
+          aria-label="Poem II comparison display mode"
+          data-poem-modes="poem2"
+        >
+          <button
+            type="button"
+            data-mode="redacted"
+            aria-pressed="false"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
+          >
+            Redacted Western (Barks)
+          </button>
+          <button
+            type="button"
+            data-mode="side-by-side"
+            aria-pressed="true"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer bg-ink text-paper font-semibold"
+          >
+            Side-by-Side
+          </button>
+          <button
+            type="button"
+            data-mode="restored"
+            aria-pressed="false"
+            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
+          >
+            Restored Islamic (Gamard &amp; Farhadi)
+          </button>
+        </div>
+      </div>
+
+      <!-- Verified Persian Script Box + Transliteration Toggle -->
+      <div class="bg-goldSoft/85 border border-gold/45 rounded-md p-5 sm:p-6 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-goldDark font-semibold">
+            ORIGINAL PERSIAN TEXT (RTL &bull; NOTO NASKH ARABIC)
+          </span>
+          <button
+            type="button"
+            class="translit-toggle-btn font-mono text-xs px-3 py-1.5 rounded border border-gold text-goldDark bg-paper hover:bg-gold hover:text-paper transition-colors cursor-pointer"
+            data-target="translit-poem2"
+            aria-expanded="false"
+          >
+            Show Transliteration
+          </button>
+        </div>
+
+        <div dir="rtl" lang="fa" class="font-persian text-xl sm:text-2xl lg:text-[1.7rem] text-ink leading-[2.15] text-right">
+          <p>امروز چو هر روز خرابیم خراب</p>
+          <p>مگشا در اندیشه و برگیر رباب</p>
+          <p>صد گونه نمازست و رکوعست و سجود</p>
+          <p>آن را که جمال دوست باشد محراب</p>
+        </div>
+
+        <div id="translit-poem2" class="hidden mt-4 pt-4 border-t border-dashed border-gold/45 font-mono text-xs sm:text-sm text-inkMuted leading-relaxed">
+          <p class="italic">emrōz chō har rōz, kharāb-ēm kharāb</p>
+          <p class="italic">ma-g'shā dar andēsha-wo bar gīr rabāb</p>
+          <p class="italic">Sad gōna namāz-ast-o rukū‘-ast-o sujūd</p>
+          <p class="italic">ān-rā ke jamāl-é dōst bāsh-ad miḥrāb</p>
+        </div>
+      </div>
+
+      <!-- Interactive Red-Pen Prompt -->
+      <p class="font-mono text-xs text-crimson mb-4 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-crimson shrink-0"></span>
+        <span>CLICK ANY HIGHLIGHTED PHRASE (OR THE BLACK REDACTION BAR) TO INSPECT THE ERASED RITUAL VOCABULARY.</span>
+      </p>
+
+      <!-- Poem Comparison Columns + Adjacent Margin Annotation Dossier -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div id="poem2-grid" class="xl:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Coleman Barks Pane -->
+          <div data-pane="redacted" class="bg-paper border-2 border-crimson/35 rounded-md p-5 sm:p-6 shadow-zineCrimson flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4 pb-3 border-b border-dashed border-crimson/30">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold block">
+                    REDACTED WESTERN VERSION
+                  </span>
+                  <h3 class="font-serif text-xl font-bold text-ink">Coleman Barks</h3>
+                  <p class="font-mono text-[11px] text-inkMuted">Open Secret (1984) / The Essential Rumi (1995, p. 36)</p>
+                </div>
+                <span class="rubber-stamp font-mono text-[10px] text-crimson rotate-3 shrink-0">
+                  REDACTED
+                </span>
+              </div>
+
+              <div class="font-serif text-xl leading-[1.9] text-ink space-y-1.5">
+                <p>
+                  “Today, like every other day, we wake up
+                  <button type="button" class="phrase-redacted is-active" data-poem="poem2" data-note="0">empty and frightened</button>.
+                </p>
+                <p>Don’t open the door to the study and begin reading.</p>
+                <p>
+                  Take down a
+                  <button type="button" class="phrase-redacted" data-poem="poem2" data-note="1">musical instrument</button>.
+                </p>
+                <p>Let the beauty we love be what we do.</p>
+                <p>
+                  There are hundreds of ways to
+                  <button type="button" class="phrase-redacted" data-poem="poem2" data-note="2">kneel and kiss the ground</button>.”
+                </p>
+                <div class="pt-2">
+                  <button
+                    type="button"
+                    class="redaction-bar-btn font-mono text-[11px] sm:text-xs tracking-wider"
+                    data-poem="poem2"
+                    data-note="3"
+                  >
+                    <span>&#9608;&#9608; [DELETED IN BARKS: MIḤRĀB / PRAYER-NICHE] &#9608;&#9608;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-crimson/20 font-mono text-[11px] text-crimson">
+              Red-pen audit: Neutralizes daily Muslim prayer postures and deletes the mosque prayer-niche altogether.
+            </div>
+          </div>
+
+          <!-- Gamard & Farhadi Pane -->
+          <div data-pane="restored" class="bg-cream border-2 border-gold/55 rounded-md p-5 sm:p-6 shadow-zine flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4 pb-3 border-b border-dashed border-gold/40">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-goldDark font-semibold block">
+                    RESTORED ISLAMIC TRANSLATION
+                  </span>
+                  <h3 class="font-serif text-xl font-bold text-ink">Gamard &amp; Farhadi</h3>
+                  <p class="font-mono text-[11px] text-inkMuted">The Quatrains of Rumi (2008, Quatrain 81)</p>
+                </div>
+                <span class="rubber-stamp font-mono text-[10px] text-goldDark -rotate-3 shrink-0">
+                  RESTORED
+                </span>
+              </div>
+
+              <div class="font-serif text-xl leading-[1.9] text-ink space-y-1.5">
+                <p>
+                  “Today, like every day, we are
+                  <button type="button" class="phrase-restored is-active" data-poem="poem2" data-note="0">ruined, ruined (by ‘wine’)</button>.
+                </p>
+                <p>
+                  Don’t open the door of worry, but take up
+                  <button type="button" class="phrase-restored" data-poem="poem2" data-note="1">the lute</button>!
+                </p>
+                <p>
+                  There are a hundred kinds of
+                  <button type="button" class="phrase-restored" data-poem="poem2" data-note="2">prayer, bowing, and prostration</button>
+                </p>
+                <p>
+                  For the one whose
+                  <button type="button" class="phrase-restored" data-poem="poem2" data-note="3">prayer-niche is the beauty of the Beloved</button>.”
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-gold/30 font-mono text-[11px] text-goldDark">
+              Archival note: Preserves namāz, rukū‘, sujūd, and miḥrāb—anchoring ecstasy inside Islamic ritual.
+            </div>
+          </div>
+        </div>
+
+        <!-- Adjacent Margin Annotation Dossier (Poem 2) -->
+        <aside class="xl:col-span-5 bg-paper border-2 border-ink/25 rounded-md p-5 sm:p-6 shadow-zine" aria-live="polite">
+          <div class="flex items-center justify-between border-b border-dashed border-ink/25 pb-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">
+              MARGIN ANNOTATION DOSSIER
+            </span>
+            <span id="poem2-dossier-counter" class="font-mono text-xs text-inkMuted">
+              NOTE 01 / 04
+            </span>
+          </div>
+
+          <!-- Quick Annotation Tabs -->
+          <div class="flex flex-wrap gap-1.5 mb-5" role="tablist" aria-label="Poem II margin annotations">
+            <button type="button" role="tab" aria-selected="true" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-crimson text-paper border-crimson" data-poem="poem2" data-note="0">01. Kharāb</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem2" data-note="1">02. Rabāb</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem2" data-note="2">03. Namāz &amp; Sujūd</button>
+            <button type="button" role="tab" aria-selected="false" class="dossier-tab font-mono text-[11px] px-2.5 py-1.5 rounded border cursor-pointer bg-cream text-inkMuted border-ink/20 hover:border-crimson" data-poem="poem2" data-note="3">04. Miḥrāb</button>
+          </div>
+
+          <!-- Dynamic Dossier Content -->
+          <div id="poem2-dossier-body" class="space-y-4"></div>
+
+          <!-- Prev / Next Dossier Controls -->
+          <div class="flex items-center justify-between pt-4 mt-5 border-t border-ink/15">
+            <button type="button" class="dossier-step font-mono text-xs text-inkMuted hover:text-crimson cursor-pointer py-1.5 px-2.5 rounded hover:bg-cream transition-colors" data-poem="poem2" data-dir="-1">
+              &larr; Prev Note
+            </button>
+            <button type="button" class="dossier-step font-mono text-xs font-semibold text-crimson hover:text-crimsonDark cursor-pointer py-1.5 px-2.5 rounded hover:bg-crimsonSoft transition-colors" data-poem="poem2" data-dir="1">
+              Next Note &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05: IS FAITHFUL TRANSLATION LEGIBLE?                        -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 05 // LEGIBILITY &amp; APOPHASIS &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-05" class="py-10 sm:py-14">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
+          SECTION 05 — TRANSLATOR MATRIX &amp; SUFI POETICS
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-2">
+          Is Faithful Translation Legible?
+        </h2>
+        <p class="font-serif text-xl text-inkMuted max-w-3xl">
+          A frequent defense of Westernized versions is that retaining Islamic vocabulary makes Rumi unreadable. Comparing four major English approaches proves that musicality and Islamic fidelity reinforce—rather than cancel—each other.
+        </p>
+      </div>
+
+      <!-- Desktop Comparison Matrix -->
+      <div class="hidden md:block bg-cream border border-ink/20 rounded-md overflow-hidden shadow-zine mb-8">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-ink text-paper font-mono text-xs uppercase tracking-wider">
+              <th class="p-4 border-r border-paper/15 w-[22%]">Translator / Era</th>
+              <th class="p-4 border-r border-paper/15 w-[26%]">Method &amp; Form</th>
+              <th class="p-4 border-r border-paper/15 w-[22%]">English Legibility</th>
+              <th class="p-4 w-[30%]">Islamic &amp; Qur’anic Context</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink/15 font-serif text-lg">
+            <!-- Coleman Barks -->
+            <tr class="bg-crimsonSoft/45 hover:bg-crimsonSoft/75 transition-colors">
+              <td class="p-4 border-r border-ink/15 align-top">
+                <strong class="block text-ink">Coleman Barks</strong>
+                <span class="font-mono text-xs text-crimson">1984–present</span>
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                Reworked from English prose; free American verse
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-ink/10 text-ink mb-1">Very High</span>
+                <p class="text-base text-ink/85">Modern pop-poetry idiom</p>
+              </td>
+              <td class="p-4 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-crimson text-paper mb-1">Erased</span>
+                <p class="text-base text-ink/90">Deletes Qur’an, prayer, and Islamic terminology.</p>
+              </td>
+            </tr>
+
+            <!-- R. A. Nicholson -->
+            <tr class="bg-paper hover:bg-cream/60 transition-colors">
+              <td class="p-4 border-r border-ink/15 align-top">
+                <strong class="block text-ink">R. A. Nicholson</strong>
+                <span class="font-mono text-xs text-inkMuted">1925–1940</span>
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                Direct from Persian manuscripts; literal prose + commentary
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-ink/10 text-ink mb-1">Moderate</span>
+                <p class="text-base text-ink/85">Archaic scholarly English</p>
+              </td>
+              <td class="p-4 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-ink text-paper mb-1">Fully Preserved</span>
+                <p class="text-base text-ink/90">Gold standard for exact lexical meaning.</p>
+              </td>
+            </tr>
+
+            <!-- Jawid Mojaddedi -->
+            <tr class="bg-goldSoft/85 hover:bg-goldSoft transition-colors">
+              <td class="p-4 border-r border-ink/15 align-top">
+                <strong class="block text-ink">Jawid Mojaddedi</strong>
+                <span class="font-mono text-xs text-goldDark">2004–2025</span>
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                Direct from Persian; modern English rhyming couplets
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-gold text-paper mb-1">High</span>
+                <p class="text-base text-ink/90">Musical, rhythmic, accessible</p>
+              </td>
+              <td class="p-4 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-goldDark text-paper mb-1">Fully Preserved</span>
+                <p class="text-base text-ink/90">Proves faithful Islamic translation can be deeply legible and poetic (Mojaddedi 2004).</p>
+              </td>
+            </tr>
+
+            <!-- Gamard & Farhadi -->
+            <tr class="bg-paper hover:bg-cream/60 transition-colors">
+              <td class="p-4 border-r border-ink/15 align-top">
+                <strong class="block text-ink">Ibrahim Gamard &amp; Rawan Farhadi</strong>
+                <span class="font-mono text-xs text-goldDark">2008</span>
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                Direct from Persian; literal + Islamic commentary
+              </td>
+              <td class="p-4 border-r border-ink/15 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-gold/25 text-goldDark mb-1">High</span>
+                <p class="text-base text-ink/85">Clear prose with rich footnotes</p>
+              </td>
+              <td class="p-4 align-top">
+                <span class="inline-block font-mono text-[11px] uppercase px-2 py-0.5 rounded bg-goldDark text-paper mb-1">Fully Preserved</span>
+                <p class="text-base text-ink/90">Explicitly restores redacted quatrains.</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Stacked Cards for Translator Matrix -->
+      <div class="md:hidden space-y-4 mb-8">
+        <div class="bg-crimsonSoft/55 border border-crimson/35 rounded-md p-4 shadow-card">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-serif text-xl font-bold text-ink">Coleman Barks</h3>
+            <span class="font-mono text-[11px] text-crimson">1984–present</span>
+          </div>
+          <p class="font-mono text-[11px] uppercase text-crimson mb-2">Free American Verse &bull; Legibility: Very High &bull; Islam: Erased</p>
+          <p class="font-serif text-base text-ink/90">Reworked from English prose into modern pop-poetry; deletes Qur’an, prayer, and Islamic terminology.</p>
+        </div>
+
+        <div class="bg-paper border border-ink/20 rounded-md p-4 shadow-card">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-serif text-xl font-bold text-ink">R. A. Nicholson</h3>
+            <span class="font-mono text-[11px] text-inkMuted">1925–1940</span>
+          </div>
+          <p class="font-mono text-[11px] uppercase text-inkMuted mb-2">Literal Prose + Commentary &bull; Legibility: Moderate &bull; Fully Preserved</p>
+          <p class="font-serif text-base text-ink/90">Direct from Persian manuscripts in archaic scholarly English; gold standard for exact meaning.</p>
+        </div>
+
+        <div class="bg-goldSoft border-2 border-gold/60 rounded-md p-4 shadow-card">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-serif text-xl font-bold text-ink">Jawid Mojaddedi</h3>
+            <span class="font-mono text-[11px] text-goldDark">2004–2025</span>
+          </div>
+          <p class="font-mono text-[11px] uppercase text-goldDark mb-2">Modern Rhyming Couplets &bull; Legibility: High &bull; Fully Preserved</p>
+          <p class="font-serif text-base text-ink/90">Direct from Persian; musical, rhythmic, accessible—proves faithful Islamic translation can be deeply legible and poetic (Mojaddedi 2004).</p>
+        </div>
+
+        <div class="bg-paper border border-gold/45 rounded-md p-4 shadow-card">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="font-serif text-xl font-bold text-ink">Ibrahim Gamard &amp; Rawan Farhadi</h3>
+            <span class="font-mono text-[11px] text-goldDark">2008</span>
+          </div>
+          <p class="font-mono text-[11px] uppercase text-goldDark mb-2">Literal + Islamic Commentary &bull; Legibility: High &bull; Fully Preserved</p>
+          <p class="font-serif text-base text-ink/90">Direct from Persian in clear prose with rich footnotes; explicitly restores redacted quatrains.</p>
+        </div>
+      </div>
+
+      <!-- Editorial Callout Box: Ogunnaike (2016) on Apophasis -->
+      <div class="bg-paper border-l-4 border-crimson border-y border-r border-ink/25 rounded-r-md p-6 sm:p-8 shadow-zine">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold">
+            EDITORIAL CALLOUT // APOPHASIS &amp; PARADOX
+          </span>
+          <span class="font-mono text-xs text-inkMuted">(Ogunnaike 2016)</span>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-3">
+          Why Simplifying Sufi Poetry Breaks It — Oludamini Ogunnaike (2016) on Apophasis
+        </h3>
+        <p class="font-serif text-lg sm:text-xl text-ink/90 leading-relaxed">
+          Oludamini Ogunnaike (2016) demonstrates that Sufi poetry is not a collection of cozy lifestyle quotes—it is a disciplined spiritual technology rooted in <strong>apophasis</strong> (negative theology, or the ritual “unsaying” of limited human concepts of God) and <strong>intentional paradox</strong>. Provocative metaphors such as the wine-tavern (<em>kharābāt</em>), ruin, and ecstatic longing are engineered to shatter ego-bound logic and usher the listener into divine presence during ritual performance. When popular Western translations smooth away these Islamic tensions into effortless self-help aphorisms, they do not merely simplify Rumi’s diction; they break the very engine of the poem.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 06: EXPANDABLE 2-PAGE ACADEMIC WRITE-UP                     -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 06 // 2-PAGE ACADEMIC WRITE-UP &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-06" class="py-10 sm:py-14">
+      <div id="essay-container" class="bg-cream border-2 border-ink/25 rounded-md overflow-hidden shadow-zine">
+        <!-- Expand / Collapse Header -->
+        <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ink/15 no-print">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
+              SECTION 06 — ACCOMPANYING 2-PAGE ACADEMIC WRITE-UP
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
+              The Erasure of Islamic Roots in Modern Translations of Sufi Poetry
+            </h2>
+            <p class="font-mono text-xs text-inkMuted mt-1">
+              ~800 Words &bull; Synthesizing All 7 Academic Sources &bull; Print-Ready EB Garamond 12pt (1-Inch Margins)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="essay-toggle-btn"
+              aria-expanded="false"
+              aria-controls="essay-drawer"
+              class="font-mono text-xs font-semibold uppercase tracking-wider px-5 py-3 rounded bg-ink text-paper hover:bg-crimson transition-colors cursor-pointer"
+            >
+              Open 2-Page Academic Write-Up &darr;
+            </button>
+            <button
+              type="button"
+              id="print-essay-header-btn"
+              class="font-mono text-xs font-semibold uppercase tracking-wider px-4 py-3 rounded border border-goldDark bg-paper text-goldDark hover:bg-goldDark hover:text-paper transition-colors cursor-pointer"
+            >
+              Print 2-Page Essay
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Manuscript Drawer -->
+        <div id="essay-drawer" class="hidden bg-creamDark/45 p-4 sm:p-8 lg:p-10">
+          <!-- Manuscript Action Bar -->
+          <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+            <span class="font-mono text-xs text-inkMuted">
+              ARCHIVAL MANUSCRIPT // EB GARAMOND 12PT PRINT FORMAT
+            </span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="print-essay-btn"
+                class="font-mono text-xs font-semibold px-3.5 py-2 rounded border border-goldDark bg-paper text-goldDark hover:bg-goldDark hover:text-paper transition-colors cursor-pointer"
+              >
+                Print 2-Page Essay
+              </button>
+              <button
+                type="button"
+                id="collapse-essay-btn"
+                class="font-mono text-xs font-semibold px-3.5 py-2 rounded border border-ink/30 bg-paper text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
+              >
+                Close 2-Page Academic Write-Up &uarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Printable Academic Essay Sheet -->
+          <article id="essay-sheet" class="max-w-3xl mx-auto bg-paper border border-ink/20 rounded-sm p-6 sm:p-12 lg:p-14 shadow-card">
+            <div class="font-serif text-base sm:text-lg text-ink mb-6 pb-4 border-b border-ink/15 leading-snug">
+              <p>Dash, Jagrit, Fox, and Carly</p>
+              <p>Islamic Studies — Final Research Project</p>
+              <p>December 1, 2026</p>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-center text-ink mb-6">
+              The Erasure of Islamic Roots in Modern Translations of Sufi Poetry
+            </h3>
+
+            <div class="font-serif text-lg sm:text-[1.16rem] text-ink leading-[1.85] space-y-5 text-left">
+              <p class="essay-paragraph">
+                Jalal al-Din Rumi’s remarkable popularity in the United States—where he consistently ranks among the best-selling poets—exposes a striking tension in the contemporary Western reception of Muslim spirituality. While Rumi’s name circulates effortlessly across wedding invitations, wellness retreats, and social media, the poetry read by most English-speaking audiences has been severed from its Islamic foundation. Our interactive digital zine investigates how modern Western translations and interpretations of Sufi poetry erase its Islamic roots, and what this redaction reveals about the Western consumption of Muslim spirituality. By placing Coleman Barks’s celebrated free-verse versions directly alongside the original Persian manuscripts and the scholarly translations of Ibrahim Gamard, A. G. Rawan Farhadi, and Jawid Mojaddedi, we argue that this erasure is neither an unavoidable linguistic compromise nor a prerequisite for readable poetry. Rather, it reflects an ideological politics of consumption that harvests the emotional radiance of Sufi devotion while excising the Islamic theology, scripture, and ritual discipline that sustain it (Ali 2017; Cihan-Artun 2015).
+              </p>
+
+              <p class="essay-paragraph">
+                Evaluating the scale of this redaction begins with recovering Rumi’s historical identity. As Franklin D. Lewis (2000) documents, Rumi (1207–1273) was not a rootless bohemian mystic rejecting organized religion; he was a rigorously trained Hanafi jurist, madrasa teacher, and Qur’anic scholar in thirteenth-century Konya whose verse functioned as an esoteric commentary on scripture and Islamic law. Similarly, Omid Safi (2018) emphasizes that classical Sufism was never a generic spirituality detached from Islam. Instead, it represents the inner path of radical love (<em>‘ishq</em>) built directly upon Islamic law (<em>Sharia</em>) and dedicated to the annihilation of the selfish ego (<em>fanā’</em>) before God. Coleman Barks, however, neither reads nor speaks Persian. Working from older literal English translations by scholars such as R. A. Nicholson and John Moyne, Barks recasts Rumi into contemporary American free verse, routinely deleting references to the Qur’an, the Prophet Muhammad, and ritual worship (Ali 2017). As Fatma B. Cihan-Artun (2015) demonstrates, this de-Islamization satisfies a post-9/11 Western appetite for a “safe,” universalized spirituality—allowing consumers to enjoy Muslim mysticism without confronting Muslim identity.
+              </p>
+
+              <p class="essay-paragraph">
+                Two of Rumi’s most widely quoted quatrains expose this redaction line by line. In Quatrain No. 395/1314 from the <em>Divan-e Shams</em>, Barks’s famous rendering—“Out beyond ideas of wrongdoing and rightdoing, / there is a field. I’ll meet you there. / When the soul lies down in that grass…”—reimagines Rumi as a secular romantic dismissing conventional ethics. Yet Gamard and Farhadi’s (2008, 407) faithful translation restores an unmistakably Islamic mystical argument: “Beyond Islam and unbelief there is a ‘desert plain.’ / For us, there is a ‘yearning’ in the midst of that expanse. / The knower (of God) who reaches that (plain) will prostrate (in prayer), / (For) there is neither Islam nor unbelief, nor any ‘where’ (in) that place.” Barks replaces the precise theological categories of <em>islām</em> (faith) and <em>kufr</em> (unbelief) with generic morality, softens the stark desert expanse (<em>sahrā’īst</em>) into a pastoral meadow, and transforms the gnostic’s (<em>‘āref</em>) act of prostration in prayer (<em>sar-rā be-neh-ad</em>) into leisurely lounging in grass (Ali 2017; Gamard and Farhadi 2008; Safi 2018). Rumi’s apophatic horizon of “no-where” (<em>lā-makān</em>) operates strictly within Islamic mysticism, not secular relativism.
+              </p>
+
+              <p class="essay-paragraph">
+                An equally stark erasure of embodied Muslim practice appears in Quatrain No. 81. Barks opens with waking up “empty and frightened,” taking down “a musical instrument,” and discovering “hundreds of ways to kneel and kiss the ground.” In the Persian original translated by Gamard and Farhadi (2008), Rumi speaks of being “ruined, ruined (by ‘wine’)” (<em>kharāb</em>—evoking the Sufi wine-tavern metaphor of ego-annihilation), lifting the devotional <em>rabāb</em> lute used in Mevlevi <em>samā‘</em> ceremonies (Lewis 2000), and declaring: “There are a hundred kinds of prayer, bowing, and prostration / For the one whose prayer-niche is the beauty of the Beloved.” Every term invokes the bodily mechanics of the five daily Islamic prayers: <em>namāz</em> (ritual prayer), <em>rukū‘</em> (bowing), <em>sujūd</em> (prostration), and <em>miḥrāb</em> (the mosque prayer-niche oriented toward Mecca). Barks not only turns disciplined Muslim worship into generic earth-reverence; he deletes the <em>miḥrāb</em> entirely—even though Rumi’s own disciple Sepahsalar recorded these exact verses while describing Rumi weeping through night-long ritual prostrations (Gamard and Farhadi 2008; Lewis 2000).
+              </p>
+
+              <p class="essay-paragraph">
+                Finally, rejecting Western erasure does not force English readers to choose between accuracy and poetic pleasure. While R. A. Nicholson’s early twentieth-century prose preserved Rumi’s Islamic references in dense, archaic English, Jawid Mojaddedi’s (2004) Oxford World’s Classics translations prove that faithful Islamic rendering can remain deeply legible and musical. By translating directly from Persian manuscripts into modern English rhyming couplets, Mojaddedi honors Rumi’s rhythm alongside his Qur’anic worldview without stripping away his religion. Furthermore, as Oludamini Ogunnaike (2016) shows, Sufi poetry intentionally relies on <em>apophasis</em> (unsaying) and paradox—such as wine and ruin—to shatter ego-bound logic during ritual performance. Flattening those theological tensions into effortless self-help slogans therefore diminishes both Rumi’s artistry and his faith. Restoring the redacted margins reveals a far richer poet whose universal resonance emerges not despite Islam, but directly through it.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 07: BIBLIOGRAPHY (CHICAGO 18TH EDITION, AUTHOR-DATE)        -->
+    <!-- =================================================================== -->
+    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+      <span class="text-center">&#9986; &mdash; SECTION 07 // BIBLIOGRAPHY &mdash; &#9986;</span>
+      <div class="flex-1 border-t border-dashed border-ink/25"></div>
+    </div>
+
+    <section id="section-07" class="py-10 sm:py-14">
+      <div id="bibliography-card" class="bg-paper border border-ink/25 rounded-md p-6 sm:p-10 shadow-zine">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-ink/20 pb-4 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1 no-print">
+              SECTION 07 — WORKS CITED
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">
+              Bibliography
+            </h2>
+            <p class="font-mono text-xs text-inkMuted mt-1 no-print">
+              Chicago Manual of Style, 18th Edition (Author-Date) &bull; Hanging Indents
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="copy-bib-btn"
+            class="no-print font-mono text-xs font-semibold px-4 py-2.5 rounded border border-ink/30 bg-cream text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
+          >
+            Copy Chicago Bibliography
+          </button>
+        </div>
+
+        <ol id="bibliography-list" class="space-y-4 font-serif text-lg sm:text-[1.15rem] text-ink leading-relaxed">
+          <li class="chicago-entry">
+            Ali, Rozina. 2017. “The Erasure of Islam from the Poetry of Rumi.” <em>The New Yorker</em>, January 5, 2017.
+          </li>
+          <li class="chicago-entry">
+            Cihan-Artun, Fatma B. 2015. “Rumi, the Poet of Universal Love: The Politics of Rumi’s Appropriation in the West.” PhD diss., University of Massachusetts Amherst. <a href="https://doi.org/10.7275/7951348.0" target="_blank" rel="noopener noreferrer" class="text-crimson underline decoration-crimson/40 hover:decoration-crimson break-all">https://doi.org/10.7275/7951348.0</a>.
+          </li>
+          <li class="chicago-entry">
+            Gamard, Ibrahim, and A. G. Rawan Farhadi, trans. 2008. <em>The Quatrains of Rumi: Rubā‘iyāt-é Jalāluddīn Muḥammad Balkhī-Rūmī</em>. San Rafael, CA: Sophia Perennis.
+          </li>
+          <li class="chicago-entry">
+            Lewis, Franklin D. 2000. <em>Rumi: Past and Present, East and West: The Life, Teachings, and Poetry of Jalâl al-Din Rumi</em>. Oxford: Oneworld Publications.
+          </li>
+          <li class="chicago-entry">
+            Mojaddedi, Jawid, trans. 2004. “Introduction.” In <em>The Masnavi, Book One</em>, by Jalal al-Din Rumi. Oxford: Oxford University Press.
+          </li>
+          <li class="chicago-entry">
+            Ogunnaike, Oludamini. 2016. “The Presence of Poetry, the Poetry of Presence: Meditations on Arabic Sufi Poetry, Performance, and Ritual in Contemporary Dakar.” <em>Journal of Sufi Studies</em> 5, no. 1: 58–97.
+          </li>
+          <li class="chicago-entry">
+            Safi, Omid. 2018. <em>Radical Love: Teachings from the Islamic Mystical Tradition</em>. New Haven: Yale University Press.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ZINE COLOPHON FOOTER                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-ink/20 bg-cream py-8 px-4 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-lg font-bold text-ink">The Redacted Rumi</p>
+        <p class="font-mono text-xs text-inkMuted">
+          Dash, Jagrit, Fox, &amp; Carly &bull; Islamic Studies Final Project &bull; December 2026
+        </p>
+      </div>
+      <a href="#section-01" class="font-mono text-xs uppercase tracking-widest text-crimson hover:underline">
+        &uarr; Return to Section 01
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: SCROLL-SPY, POEM LABS, DOSSIERS, ESSAY & COPY     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * Verified Margin Annotation Data for Poem I (Quatrain 395/1314) & Poem II (Quatrain 81)
+       */
+      const ANNOTATIONS = {
+        poem1: [
+          {
+            redacted: 'wrongdoing and rightdoing',
+            restored: 'Islam and unbelief (kufr-o islām)',
+            persian: 'کفر و اسلام',
+            category: 'Theological Erasure',
+            explanation:
+              'Barks replaces the strict Islamic theological categories of Iman/Islam (islām) and unbelief (kufr) with generic secular morality. Rumi is not offering a vague slogan against rules; he is speaking inside Islamic theology to point toward mystical union with God.',
+            citation: 'Ali (2017); Gamard & Farhadi (2008); Safi (2018)',
+          },
+          {
+            redacted: 'there is a field',
+            restored: "a 'desert plain' (sahrā'īst)",
+            persian: 'صحراییست',
+            category: 'Spatial Metaphor Shift',
+            explanation:
+              'Barks softens the stark Persian sahrā (a vast, austere desert plain symbolizing non-being and spiritual annihilation, fanā’) into a comfortable pastoral meadow.',
+            citation: 'Gamard & Farhadi (2008)',
+          },
+          {
+            redacted: 'When the soul lies down in that grass',
+            restored: "The knower (of God) ['āref] ... will prostrate (in prayer) [sar-rā be-neh-ad]",
+            persian: 'عارف ... سر را بنهد',
+            category: 'Prostration & Gnosis Erased',
+            explanation:
+              'Rumi names the ‘āref (gnostic/knower of God grounded in spiritual gnosis, ‘irfān) who lays down his head in humble prostration (sar-rā be-neh-ad). Barks replaces an explicit act of Muslim prostration with leisurely napping in grass.',
+            citation: 'Gamard & Farhadi (2008)',
+          },
+          {
+            redacted: 'Ideas, language, even the phrase each other...',
+            restored: "neither Islam nor unbelief, nor any 'where' (lā-makān)",
+            persian: 'نه کفر و نه اسلام و نه آنجا جاییست',
+            category: 'Apophatic Transcendence',
+            explanation:
+              'Rumi’s transcendence into “no-where” (lā-makān) occurs strictly within Islamic mystical theology—pointing to ego-annihilation (fanā’) and divine oneness—not modern secular relativism.',
+            citation: 'Ogunnaike (2016); Lewis (2000)',
+          },
+        ],
+        poem2: [
+          {
+            redacted: 'empty and frightened',
+            restored: "ruined, ruined (by 'wine') [kharāb]",
+            persian: 'خرابیم خراب',
+            category: 'Apophatic Metaphor Flattened',
+            explanation:
+              'Kharāb links to kharābāt (the Sufi wine-tavern or “ruins”), a classic apophatic metaphor for ecstatic annihilation of the ego in divine love. Barks converts this mystical state into modern existential anxiety.',
+            citation: 'Ogunnaike (2016); Gamard & Farhadi (2008)',
+          },
+          {
+            redacted: 'musical instrument',
+            restored: 'the lute (rabāb)',
+            persian: 'رباب',
+            category: 'Liturgical Context Erased',
+            explanation:
+              'The rabāb was the signature stringed instrument played in Mevlevi samā‘ (sacred listening and whirling), anchored in communal Sufi spiritual discipline—not casual secular music-making.',
+            citation: 'Lewis (2000); Gamard & Farhadi (2008)',
+          },
+          {
+            redacted: 'kneel and kiss the ground',
+            restored: 'prayer (namāz), bowing (rukū‘), and prostration (sujūd)',
+            persian: 'نمازست و رکوعست و سجود',
+            category: 'Daily Ritual Prayer Erased',
+            explanation:
+              'Rumi explicitly names the bodily postures of five-times-daily Islamic ritual prayer (ṣalāt / namāz): bowing (rukū‘) and prostration (sujūd). Rumi’s disciple Sepahsalar even recorded these lines in his historical account describing Rumi weeping during night-long ritual prostrations.',
+            citation: 'Lewis (2000); Gamard & Farhadi (2008)',
+          },
+          {
+            redacted: '[DELETED IN BARKS: MIḤRĀB]',
+            restored: 'prayer-niche (miḥrāb) is the beauty of the Beloved',
+            persian: 'جمال دوست باشد محراب',
+            category: 'Sacred Space Deleted',
+            explanation:
+              'Barks completely deletes the miḥrāb—the mosque prayer-niche pointing toward Mecca (qibla)—severing Rumi’s devotion from Islamic spatial orientation and mosque worship.',
+            citation: 'Gamard & Farhadi (2008); Lewis (2000)',
+          },
+        ],
+      };
+
+      const activeNoteState = {
+        poem1: 0,
+        poem2: 0,
+      };
+
+      let toastTimer = null;
+
+      /**
+       * Show subtle confirmation toast (replaces browser alert dialogs)
+       */
+      function showToast(message) {
+        const toast = document.getElementById('status-toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      /**
+       * Render the Margin Annotation Dossier & sync active phrase highlights
+       */
+      function renderDossier(poemId, noteIndex) {
+        try {
+          const notes = ANNOTATIONS[poemId];
+          if (!notes || !notes[noteIndex]) return;
+
+          activeNoteState[poemId] = noteIndex;
+          const note = notes[noteIndex];
+
+          // Update note counter
+          const counterEl = document.getElementById(poemId + '-dossier-counter');
+          if (counterEl) {
+            counterEl.textContent = 'NOTE 0' + (noteIndex + 1) + ' / 0' + notes.length;
+          }
+
+          // Update dossier body content
+          const bodyEl = document.getElementById(poemId + '-dossier-body');
+          if (bodyEl) {
+            bodyEl.classList.remove('dossier-animate');
+            void bodyEl.offsetWidth;
+            bodyEl.innerHTML =
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-crimsonSoft text-crimson font-semibold">' +
+                  note.category +
+                '</span>' +
+                '<span dir="rtl" lang="fa" class="font-persian text-lg text-goldDark font-semibold">' +
+                  note.persian +
+                '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-1 gap-2.5 bg-cream/85 border border-ink/15 rounded p-3.5">' +
+                '<div>' +
+                  '<span class="block font-mono text-[10px] uppercase tracking-widest text-crimson">REDACTED IN BARKS</span>' +
+                  '<p class="font-serif text-lg text-crimsonDark line-through decoration-crimson/70">' +
+                    note.redacted +
+                  '</p>' +
+                '</div>' +
+                '<div class="border-t border-dashed border-ink/15 pt-2">' +
+                  '<span class="block font-mono text-[10px] uppercase tracking-widest text-goldDark">RESTORED ISLAMIC TERM</span>' +
+                  '<p class="font-serif text-lg font-bold text-ink">' +
+                    note.restored +
+                  '</p>' +
+                '</div>' +
+              '</div>' +
+              '<p class="font-serif text-lg text-ink/90 leading-relaxed">' +
+                note.explanation +
+              '</p>' +
+              '<div class="font-mono text-xs text-inkMuted bg-goldSoft/80 border border-gold/35 rounded px-3 py-2">' +
+                '<strong>Academic Backing:</strong> ' + note.citation +
+              '</div>';
+            bodyEl.classList.add('dossier-animate');
+          }
+
+          // Sync clickable phrases across both panes
+          const phrases = document.querySelectorAll(
+            '[data-poem="' + poemId + '"].phrase-redacted, [data-poem="' + poemId + '"].phrase-restored, [data-poem="' + poemId + '"].redaction-bar-btn'
+          );
+          phrases.forEach(function (el) {
+            const idx = parseInt(el.getAttribute('data-note'), 10);
+            el.classList.toggle('is-active', idx === noteIndex);
+          });
+
+          // Sync quick-select tabs
+          const tabs = document.querySelectorAll('.dossier-tab[data-poem="' + poemId + '"]');
+          tabs.forEach(function (tab) {
+            const idx = parseInt(tab.getAttribute('data-note'), 10);
+            const isSelected = idx === noteIndex;
+            tab.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              tab.classList.remove('bg-cream', 'text-inkMuted', 'border-ink/20');
+              tab.classList.add('bg-crimson', 'text-paper', 'border-crimson');
+            } else {
+              tab.classList.remove('bg-crimson', 'text-paper', 'border-crimson');
+              tab.classList.add('bg-cream', 'text-inkMuted', 'border-ink/20');
+            }
+          });
+        } catch (err) {
+          console.error('Failed to render dossier:', err);
+        }
+      }
+
+      /**
+       * Switch 3-mode comparison layout: 'redacted' | 'side-by-side' | 'restored'
+       */
+      function setPoemMode(poemId, mode) {
+        const grid = document.getElementById(poemId + '-grid');
+        const group = document.querySelector('[data-poem-modes="' + poemId + '"]');
+        if (!grid || !group) return;
+
+        const redactedPane = grid.querySelector('[data-pane="redacted"]');
+        const restoredPane = grid.querySelector('[data-pane="restored"]');
+
+        if (mode === 'redacted') {
+          redactedPane.classList.remove('hidden');
+          restoredPane.classList.add('hidden');
+          grid.classList.remove('md:grid-cols-2');
+          grid.classList.add('md:grid-cols-1');
+        } else if (mode === 'restored') {
+          redactedPane.classList.add('hidden');
+          restoredPane.classList.remove('hidden');
+          grid.classList.remove('md:grid-cols-2');
+          grid.classList.add('md:grid-cols-1');
+        } else {
+          redactedPane.classList.remove('hidden');
+          restoredPane.classList.remove('hidden');
+          grid.classList.remove('md:grid-cols-1');
+          grid.classList.add('md:grid-cols-2');
+        }
+
+        group.querySelectorAll('.mode-btn').forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-mode') === mode;
+          btn.setAttribute('aria-pressed', String(isCurrent));
+          if (isCurrent) {
+            btn.classList.add('bg-ink', 'text-paper', 'font-semibold');
+            btn.classList.remove('text-inkMuted', 'hover:text-ink');
+          } else {
+            btn.classList.remove('bg-ink', 'text-paper', 'font-semibold');
+            btn.classList.add('text-inkMuted', 'hover:text-ink');
+          }
+        });
+      }
+
+      /**
+       * Open or Close the Expandable 2-Page Academic Write-Up Drawer
+       */
+      function setEssayExpanded(shouldExpand) {
+        const drawer = document.getElementById('essay-drawer');
+        const toggleBtn = document.getElementById('essay-toggle-btn');
+        if (!drawer || !toggleBtn) return;
+
+        if (shouldExpand) {
+          drawer.classList.remove('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'true');
+          toggleBtn.innerHTML = 'Close 2-Page Academic Write-Up &uarr;';
+        } else {
+          drawer.classList.add('hidden');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+          toggleBtn.innerHTML = 'Open 2-Page Academic Write-Up &darr;';
+        }
+      }
+
+      /**
+       * Active Section Scroll-Spy for Both Desktop & Mobile Nav Links
+       */
+      function initScrollSpy() {
+        const sectionIds = [
+          'section-01',
+          'section-02',
+          'section-03',
+          'section-04',
+          'section-05',
+          'section-06',
+          'section-07',
+        ];
+        const sections = sectionIds
+          .map(function (id) {
+            return document.getElementById(id);
+          })
+          .filter(Boolean);
+
+        const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+        function setActiveLink(activeId) {
+          navLinks.forEach(function (link) {
+            const isMatch = link.getAttribute('data-section') === activeId;
+            link.classList.toggle('is-active', isMatch);
+            if (isMatch) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        function updateActiveFromScroll() {
+          const scrollPosition = window.scrollY + 150;
+          let currentId = sectionIds[0];
+
+          for (let i = 0; i < sections.length; i++) {
+            const sec = sections[i];
+            if (sec.offsetTop <= scrollPosition) {
+              currentId = sec.id;
+            }
+          }
+
+          // If user scrolled to very bottom, highlight Section 07
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+            currentId = 'section-07';
+          }
+
+          setActiveLink(currentId);
+        }
+
+        let ticking = false;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!ticking) {
+              window.requestAnimationFrame(function () {
+                updateActiveFromScroll();
+                ticking = false;
+              });
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+
+        updateActiveFromScroll();
+      }
+
+      /**
+       * Initialize Mobile Navigation Menu Toggle
+       */
+      function initMobileMenu() {
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const label = document.getElementById('mobile-menu-label');
+        if (!menuBtn || !drawer) return;
+
+        function closeDrawer() {
+          drawer.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          if (label) label.textContent = 'Sections';
+        }
+
+        menuBtn.addEventListener('click', function () {
+          const isHidden = drawer.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          if (label) label.textContent = isHidden ? 'Sections' : 'Close';
+        });
+
+        drawer.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', closeDrawer);
+        });
+      }
+
+      /**
+       * Print Only the 2-Page Essay + Bibliography
+       */
+      function triggerEssayPrint() {
+        try {
+          setEssayExpanded(true);
+          setTimeout(function () {
+            window.print();
+          }, 80);
+        } catch (err) {
+          showToast('Use your browser Print menu (Ctrl/Cmd + P) to print the 2-page essay.');
+        }
+      }
+
+      /**
+       * Copy Chicago 18th Bibliography using iframe-compatible execCommand('copy')
+       */
+      function copyBibliography() {
+        try {
+          const items = Array.from(document.querySelectorAll('#bibliography-list li'))
+            .map(function (li) {
+              return li.textContent.replace(/\s+/g, ' ').trim();
+            })
+            .join('\n\n');
+
+          const tempArea = document.createElement('textarea');
+          tempArea.value = items;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          if (copied) {
+            showToast('Chicago 18th bibliography copied to clipboard.');
+          } else {
+            showToast('Select the bibliography entries to copy manually.');
+          }
+        } catch (err) {
+          console.error('Clipboard copy failed:', err);
+          showToast('Unable to access clipboard automatically.');
+        }
+      }
+
+      /**
+       * Boot All Interactive Modules on DOMContentLoaded
+       */
+      function initApp() {
+        renderDossier('poem1', 0);
+        renderDossier('poem2', 0);
+        initScrollSpy();
+        initMobileMenu();
+
+        // Delegated click handlers for poem labs, dossiers, modes & transliterations
+        document.addEventListener('click', function (event) {
+          const phraseOrTab = event.target.closest(
+            '.phrase-redacted, .phrase-restored, .redaction-bar-btn, .dossier-tab'
+          );
+          if (phraseOrTab) {
+            const poemId = phraseOrTab.getAttribute('data-poem');
+            const noteIdx = parseInt(phraseOrTab.getAttribute('data-note'), 10);
+            if (poemId && !Number.isNaN(noteIdx)) {
+              renderDossier(poemId, noteIdx);
+            }
+            return;
+          }
+
+          const stepBtn = event.target.closest('.dossier-step');
+          if (stepBtn) {
+            const poemId = stepBtn.getAttribute('data-poem');
+            const dir = parseInt(stepBtn.getAttribute('data-dir'), 10);
+            const total = ANNOTATIONS[poemId].length;
+            const nextIdx = (activeNoteState[poemId] + dir + total) % total;
+            renderDossier(poemId, nextIdx);
+            return;
+          }
+
+          const modeBtn = event.target.closest('.mode-btn');
+          if (modeBtn) {
+            const group = modeBtn.closest('[data-poem-modes]');
+            if (group) {
+              setPoemMode(group.getAttribute('data-poem-modes'), modeBtn.getAttribute('data-mode'));
+            }
+            return;
+          }
+
+          const translitBtn = event.target.closest('.translit-toggle-btn');
+          if (translitBtn) {
+            const targetId = translitBtn.getAttribute('data-target');
+            const panel = document.getElementById(targetId);
+            if (panel) {
+              const isHidden = panel.classList.toggle('hidden');
+              translitBtn.setAttribute('aria-expanded', String(!isHidden));
+              translitBtn.textContent = isHidden ? 'Show Transliteration' : 'Hide Transliteration';
+            }
+          }
+        });
+
+        // Essay Drawer & Print Buttons
+        const essayToggleBtn = document.getElementById('essay-toggle-btn');
+        const collapseEssayBtn = document.getElementById('collapse-essay-btn');
+        const printEssayHeaderBtn = document.getElementById('print-essay-header-btn');
+        const printEssayBtn = document.getElementById('print-essay-btn');
+        const copyBibBtn = document.getElementById('copy-bib-btn');
+
+        if (essayToggleBtn) {
+          essayToggleBtn.addEventListener('click', function () {
+            const isExpanded = essayToggleBtn.getAttribute('aria-expanded') === 'true';
+            setEssayExpanded(!isExpanded);
+          });
+        }
+        if (collapseEssayBtn) {
+          collapseEssayBtn.addEventListener('click', function () {
+            setEssayExpanded(false);
+            const sec06 = document.getElementById('section-06');
+            if (sec06) sec06.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        if (printEssayHeaderBtn) {
+          printEssayHeaderBtn.addEventListener('click', triggerEssayPrint);
+        }
+        if (printEssayBtn) {
+          printEssayBtn.addEventListener('click', triggerEssayPrint);
+        }
+        if (copyBibBtn) {
+          copyBibBtn.addEventListener('click', copyBibliography);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
