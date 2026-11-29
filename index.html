@@ -200,7 +200,7 @@
       animation: dossierFade 0.22s ease-out;
     }
 
-    /* Dedicated Print Stylesheet: Prints ONLY the 2-Page Essay + Bibliography in EB Garamond 12pt with 1-inch margins */
+    /* Print the bibliography in EB Garamond 12pt with 1-inch margins */
     @media print {
       @page {
         margin: 1in;
@@ -228,20 +228,12 @@
         padding: 0 !important;
         margin: 0 !important;
       }
-      #section-06,
       #section-07 {
         display: block !important;
         padding: 0 !important;
         margin: 0 0 1.25rem 0 !important;
         border: none !important;
       }
-      #essay-drawer {
-        display: block !important;
-        background: #FFFFFF !important;
-        padding: 0 !important;
-      }
-      #essay-container,
-      #essay-sheet,
       #bibliography-card {
         background: #FFFFFF !important;
         border: none !important;
@@ -249,19 +241,10 @@
         padding: 0 !important;
         max-width: 100% !important;
       }
-      #essay-sheet h3 {
-        font-size: 14pt !important;
-        margin-bottom: 12pt !important;
-      }
-      #essay-sheet p,
       #bibliography-list li {
         font-size: 12pt !important;
         line-height: 1.5 !important;
         color: #000000 !important;
-      }
-      .essay-paragraph {
-        text-indent: 0.5in;
-        margin-bottom: 10pt;
       }
       #section-07 {
         page-break-before: auto;
@@ -299,14 +282,13 @@
         </span>
       </a>
 
-      <!-- Desktop Navigation: All 7 Sections Including Section 01 -->
+      <!-- Desktop Navigation: Linked Sections -->
       <nav aria-label="Zine sections" class="hidden lg:flex items-center flex-wrap gap-1.5 font-mono text-[11px] uppercase tracking-wider text-inkMuted">
         <a href="#section-01" data-section="section-01" class="nav-link is-active px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">01 Cover</a>
         <a href="#section-02" data-section="section-02" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">02 Context</a>
         <a href="#section-03" data-section="section-03" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">03 Poem I</a>
         <a href="#section-04" data-section="section-04" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">04 Poem II</a>
         <a href="#section-05" data-section="section-05" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">05 Legibility</a>
-        <a href="#section-06" data-section="section-06" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">06 Essay</a>
         <a href="#section-07" data-section="section-07" class="nav-link px-2.5 py-1.5 rounded border border-transparent hover:text-crimson">07 Sources</a>
       </nav>
 
@@ -326,7 +308,7 @@
       </button>
     </div>
 
-    <!-- Collapsible Mobile Navigation Drawer (All 7 Section Links) -->
+    <!-- Collapsible Mobile Navigation Drawer -->
     <nav
       id="mobile-nav-drawer"
       aria-label="Mobile section navigation"
@@ -338,7 +320,6 @@
         <a href="#section-03" data-section="section-03" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">03 Poem I</a>
         <a href="#section-04" data-section="section-04" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">04 Poem II</a>
         <a href="#section-05" data-section="section-05" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">05 Legibility</a>
-        <a href="#section-06" data-section="section-06" class="nav-link mobile-nav-link px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">06 Essay</a>
         <a href="#section-07" data-section="section-07" class="nav-link mobile-nav-link col-span-2 sm:col-span-2 px-3 py-2.5 rounded border border-ink/10 bg-paper text-center hover:text-crimson">07 Sources</a>
       </div>
     </nav>
@@ -534,38 +515,6 @@
           </p>
         </div>
 
-        <!-- 3-Mode Interactive Comparison Switcher -->
-        <div
-          class="inline-flex flex-wrap rounded border border-ink/25 bg-cream p-1 gap-1 self-start lg:self-auto"
-          role="group"
-          aria-label="Poem I comparison display mode"
-          data-poem-modes="poem1"
-        >
-          <button
-            type="button"
-            data-mode="redacted"
-            aria-pressed="false"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
-          >
-            Redacted Western (Barks)
-          </button>
-          <button
-            type="button"
-            data-mode="side-by-side"
-            aria-pressed="true"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer bg-ink text-paper font-semibold"
-          >
-            Side-by-Side
-          </button>
-          <button
-            type="button"
-            data-mode="restored"
-            aria-pressed="false"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
-          >
-            Restored Islamic (Gamard &amp; Farhadi)
-          </button>
-        </div>
       </div>
 
       <!-- Verified Persian Script Box + Transliteration Toggle -->
@@ -749,38 +698,6 @@
           </p>
         </div>
 
-        <!-- 3-Mode Interactive Comparison Switcher -->
-        <div
-          class="inline-flex flex-wrap rounded border border-ink/25 bg-cream p-1 gap-1 self-start lg:self-auto"
-          role="group"
-          aria-label="Poem II comparison display mode"
-          data-poem-modes="poem2"
-        >
-          <button
-            type="button"
-            data-mode="redacted"
-            aria-pressed="false"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
-          >
-            Redacted Western (Barks)
-          </button>
-          <button
-            type="button"
-            data-mode="side-by-side"
-            aria-pressed="true"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer bg-ink text-paper font-semibold"
-          >
-            Side-by-Side
-          </button>
-          <button
-            type="button"
-            data-mode="restored"
-            aria-pressed="false"
-            class="mode-btn font-mono text-[11px] sm:text-xs px-3 py-2 rounded transition-colors cursor-pointer text-inkMuted hover:text-ink"
-          >
-            Restored Islamic (Gamard &amp; Farhadi)
-          </button>
-        </div>
       </div>
 
       <!-- Verified Persian Script Box + Transliteration Toggle -->
@@ -1118,113 +1035,8 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 06: EXPANDABLE 2-PAGE ACADEMIC WRITE-UP                     -->
-    <!-- =================================================================== -->
-    <div class="flex items-center gap-3 my-4 text-inkMuted/75 font-mono text-[11px] uppercase tracking-widest select-none no-print">
-      <div class="flex-1 border-t border-dashed border-ink/25"></div>
-      <span class="text-center">&#9986; &mdash; SECTION 06 // 2-PAGE ACADEMIC WRITE-UP &mdash; &#9986;</span>
-      <div class="flex-1 border-t border-dashed border-ink/25"></div>
-    </div>
-
-    <section id="section-06" class="py-10 sm:py-14">
-      <div id="essay-container" class="bg-cream border-2 border-ink/25 rounded-md overflow-hidden shadow-zine">
-        <!-- Expand / Collapse Header -->
-        <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ink/15 no-print">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-semibold block mb-1">
-              SECTION 06 — ACCOMPANYING 2-PAGE ACADEMIC WRITE-UP
-            </span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">
-              The Erasure of Islamic Roots in Modern Translations of Sufi Poetry
-            </h2>
-            <p class="font-mono text-xs text-inkMuted mt-1">
-              ~800 Words &bull; Synthesizing All 7 Academic Sources &bull; Print-Ready EB Garamond 12pt (1-Inch Margins)
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              id="essay-toggle-btn"
-              aria-expanded="false"
-              aria-controls="essay-drawer"
-              class="font-mono text-xs font-semibold uppercase tracking-wider px-5 py-3 rounded bg-ink text-paper hover:bg-crimson transition-colors cursor-pointer"
-            >
-              Open 2-Page Academic Write-Up &darr;
-            </button>
-            <button
-              type="button"
-              id="print-essay-header-btn"
-              class="font-mono text-xs font-semibold uppercase tracking-wider px-4 py-3 rounded border border-goldDark bg-paper text-goldDark hover:bg-goldDark hover:text-paper transition-colors cursor-pointer"
-            >
-              Print 2-Page Essay
-            </button>
-          </div>
-        </div>
-
-        <!-- Expandable Manuscript Drawer -->
-        <div id="essay-drawer" class="hidden bg-creamDark/45 p-4 sm:p-8 lg:p-10">
-          <!-- Manuscript Action Bar -->
-          <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
-            <span class="font-mono text-xs text-inkMuted">
-              ARCHIVAL MANUSCRIPT // EB GARAMOND 12PT PRINT FORMAT
-            </span>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                id="print-essay-btn"
-                class="font-mono text-xs font-semibold px-3.5 py-2 rounded border border-goldDark bg-paper text-goldDark hover:bg-goldDark hover:text-paper transition-colors cursor-pointer"
-              >
-                Print 2-Page Essay
-              </button>
-              <button
-                type="button"
-                id="collapse-essay-btn"
-                class="font-mono text-xs font-semibold px-3.5 py-2 rounded border border-ink/30 bg-paper text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
-              >
-                Close 2-Page Academic Write-Up &uarr;
-              </button>
-            </div>
-          </div>
-
-          <!-- Printable Academic Essay Sheet -->
-          <article id="essay-sheet" class="max-w-3xl mx-auto bg-paper border border-ink/20 rounded-sm p-6 sm:p-12 lg:p-14 shadow-card">
-            <div class="font-serif text-base sm:text-lg text-ink mb-6 pb-4 border-b border-ink/15 leading-snug">
-              <p>Dash, Jagrit, Fox, and Carly</p>
-              <p>Islamic Studies — Final Research Project</p>
-              <p>December 1, 2026</p>
-            </div>
-
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-center text-ink mb-6">
-              The Erasure of Islamic Roots in Modern Translations of Sufi Poetry
-            </h3>
-
-            <div class="font-serif text-lg sm:text-[1.16rem] text-ink leading-[1.85] space-y-5 text-left">
-              <p class="essay-paragraph">
-                Jalal al-Din Rumi’s remarkable popularity in the United States—where he consistently ranks among the best-selling poets—exposes a striking tension in the contemporary Western reception of Muslim spirituality. While Rumi’s name circulates effortlessly across wedding invitations, wellness retreats, and social media, the poetry read by most English-speaking audiences has been severed from its Islamic foundation. Our interactive digital zine investigates how modern Western translations and interpretations of Sufi poetry erase its Islamic roots, and what this redaction reveals about the Western consumption of Muslim spirituality. By placing Coleman Barks’s celebrated free-verse versions directly alongside the original Persian manuscripts and the scholarly translations of Ibrahim Gamard, A. G. Rawan Farhadi, and Jawid Mojaddedi, we argue that this erasure is neither an unavoidable linguistic compromise nor a prerequisite for readable poetry. Rather, it reflects an ideological politics of consumption that harvests the emotional radiance of Sufi devotion while excising the Islamic theology, scripture, and ritual discipline that sustain it (Ali 2017; Cihan-Artun 2015).
-              </p>
-
-              <p class="essay-paragraph">
-                Evaluating the scale of this redaction begins with recovering Rumi’s historical identity. As Franklin D. Lewis (2000) documents, Rumi (1207–1273) was not a rootless bohemian mystic rejecting organized religion; he was a rigorously trained Hanafi jurist, madrasa teacher, and Qur’anic scholar in thirteenth-century Konya whose verse functioned as an esoteric commentary on scripture and Islamic law. Similarly, Omid Safi (2018) emphasizes that classical Sufism was never a generic spirituality detached from Islam. Instead, it represents the inner path of radical love (<em>‘ishq</em>) built directly upon Islamic law (<em>Sharia</em>) and dedicated to the annihilation of the selfish ego (<em>fanā’</em>) before God. Coleman Barks, however, neither reads nor speaks Persian. Working from older literal English translations by scholars such as R. A. Nicholson and John Moyne, Barks recasts Rumi into contemporary American free verse, routinely deleting references to the Qur’an, the Prophet Muhammad, and ritual worship (Ali 2017). As Fatma B. Cihan-Artun (2015) demonstrates, this de-Islamization satisfies a post-9/11 Western appetite for a “safe,” universalized spirituality—allowing consumers to enjoy Muslim mysticism without confronting Muslim identity.
-              </p>
-
-              <p class="essay-paragraph">
-                Two of Rumi’s most widely quoted quatrains expose this redaction line by line. In Quatrain No. 395/1314 from the <em>Divan-e Shams</em>, Barks’s famous rendering—“Out beyond ideas of wrongdoing and rightdoing, / there is a field. I’ll meet you there. / When the soul lies down in that grass…”—reimagines Rumi as a secular romantic dismissing conventional ethics. Yet Gamard and Farhadi’s (2008, 407) faithful translation restores an unmistakably Islamic mystical argument: “Beyond Islam and unbelief there is a ‘desert plain.’ / For us, there is a ‘yearning’ in the midst of that expanse. / The knower (of God) who reaches that (plain) will prostrate (in prayer), / (For) there is neither Islam nor unbelief, nor any ‘where’ (in) that place.” Barks replaces the precise theological categories of <em>islām</em> (faith) and <em>kufr</em> (unbelief) with generic morality, softens the stark desert expanse (<em>sahrā’īst</em>) into a pastoral meadow, and transforms the gnostic’s (<em>‘āref</em>) act of prostration in prayer (<em>sar-rā be-neh-ad</em>) into leisurely lounging in grass (Ali 2017; Gamard and Farhadi 2008; Safi 2018). Rumi’s apophatic horizon of “no-where” (<em>lā-makān</em>) operates strictly within Islamic mysticism, not secular relativism.
-              </p>
-
-              <p class="essay-paragraph">
-                An equally stark erasure of embodied Muslim practice appears in Quatrain No. 81. Barks opens with waking up “empty and frightened,” taking down “a musical instrument,” and discovering “hundreds of ways to kneel and kiss the ground.” In the Persian original translated by Gamard and Farhadi (2008), Rumi speaks of being “ruined, ruined (by ‘wine’)” (<em>kharāb</em>—evoking the Sufi wine-tavern metaphor of ego-annihilation), lifting the devotional <em>rabāb</em> lute used in Mevlevi <em>samā‘</em> ceremonies (Lewis 2000), and declaring: “There are a hundred kinds of prayer, bowing, and prostration / For the one whose prayer-niche is the beauty of the Beloved.” Every term invokes the bodily mechanics of the five daily Islamic prayers: <em>namāz</em> (ritual prayer), <em>rukū‘</em> (bowing), <em>sujūd</em> (prostration), and <em>miḥrāb</em> (the mosque prayer-niche oriented toward Mecca). Barks not only turns disciplined Muslim worship into generic earth-reverence; he deletes the <em>miḥrāb</em> entirely—even though Rumi’s own disciple Sepahsalar recorded these exact verses while describing Rumi weeping through night-long ritual prostrations (Gamard and Farhadi 2008; Lewis 2000).
-              </p>
-
-              <p class="essay-paragraph">
-                Finally, rejecting Western erasure does not force English readers to choose between accuracy and poetic pleasure. While R. A. Nicholson’s early twentieth-century prose preserved Rumi’s Islamic references in dense, archaic English, Jawid Mojaddedi’s (2004) Oxford World’s Classics translations prove that faithful Islamic rendering can remain deeply legible and musical. By translating directly from Persian manuscripts into modern English rhyming couplets, Mojaddedi honors Rumi’s rhythm alongside his Qur’anic worldview without stripping away his religion. Furthermore, as Oludamini Ogunnaike (2016) shows, Sufi poetry intentionally relies on <em>apophasis</em> (unsaying) and paradox—such as wine and ruin—to shatter ego-bound logic during ritual performance. Flattening those theological tensions into effortless self-help slogans therefore diminishes both Rumi’s artistry and his faith. Restoring the redacted margins reveals a far richer poet whose universal resonance emerges not despite Islam, but directly through it.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <!-- Section 06 reserved for the Google Docs link when provided. -->
+    <section id="section-06"></section>
 
     <!-- =================================================================== -->
     <!-- SECTION 07: BIBLIOGRAPHY (CHICAGO 18TH EDITION, AUTHOR-DATE)        -->
@@ -1305,7 +1117,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- VANILLA JAVASCRIPT: SCROLL-SPY, POEM LABS, DOSSIERS, ESSAY & COPY     -->
+  <!-- VANILLA JAVASCRIPT: SCROLL-SPY, POEM LABS, DOSSIERS & COPY           -->
   <!-- ===================================================================== -->
   <script>
     (function () {
@@ -1497,66 +1309,6 @@
       }
 
       /**
-       * Switch 3-mode comparison layout: 'redacted' | 'side-by-side' | 'restored'
-       */
-      function setPoemMode(poemId, mode) {
-        const grid = document.getElementById(poemId + '-grid');
-        const group = document.querySelector('[data-poem-modes="' + poemId + '"]');
-        if (!grid || !group) return;
-
-        const redactedPane = grid.querySelector('[data-pane="redacted"]');
-        const restoredPane = grid.querySelector('[data-pane="restored"]');
-
-        if (mode === 'redacted') {
-          redactedPane.classList.remove('hidden');
-          restoredPane.classList.add('hidden');
-          grid.classList.remove('md:grid-cols-2');
-          grid.classList.add('md:grid-cols-1');
-        } else if (mode === 'restored') {
-          redactedPane.classList.add('hidden');
-          restoredPane.classList.remove('hidden');
-          grid.classList.remove('md:grid-cols-2');
-          grid.classList.add('md:grid-cols-1');
-        } else {
-          redactedPane.classList.remove('hidden');
-          restoredPane.classList.remove('hidden');
-          grid.classList.remove('md:grid-cols-1');
-          grid.classList.add('md:grid-cols-2');
-        }
-
-        group.querySelectorAll('.mode-btn').forEach(function (btn) {
-          const isCurrent = btn.getAttribute('data-mode') === mode;
-          btn.setAttribute('aria-pressed', String(isCurrent));
-          if (isCurrent) {
-            btn.classList.add('bg-ink', 'text-paper', 'font-semibold');
-            btn.classList.remove('text-inkMuted', 'hover:text-ink');
-          } else {
-            btn.classList.remove('bg-ink', 'text-paper', 'font-semibold');
-            btn.classList.add('text-inkMuted', 'hover:text-ink');
-          }
-        });
-      }
-
-      /**
-       * Open or Close the Expandable 2-Page Academic Write-Up Drawer
-       */
-      function setEssayExpanded(shouldExpand) {
-        const drawer = document.getElementById('essay-drawer');
-        const toggleBtn = document.getElementById('essay-toggle-btn');
-        if (!drawer || !toggleBtn) return;
-
-        if (shouldExpand) {
-          drawer.classList.remove('hidden');
-          toggleBtn.setAttribute('aria-expanded', 'true');
-          toggleBtn.innerHTML = 'Close 2-Page Academic Write-Up &uarr;';
-        } else {
-          drawer.classList.add('hidden');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.innerHTML = 'Open 2-Page Academic Write-Up &darr;';
-        }
-      }
-
-      /**
        * Active Section Scroll-Spy for Both Desktop & Mobile Nav Links
        */
       function initScrollSpy() {
@@ -1566,7 +1318,6 @@
           'section-03',
           'section-04',
           'section-05',
-          'section-06',
           'section-07',
         ];
         const sections = sectionIds
@@ -1653,20 +1404,6 @@
       }
 
       /**
-       * Print Only the 2-Page Essay + Bibliography
-       */
-      function triggerEssayPrint() {
-        try {
-          setEssayExpanded(true);
-          setTimeout(function () {
-            window.print();
-          }, 80);
-        } catch (err) {
-          showToast('Use your browser Print menu (Ctrl/Cmd + P) to print the 2-page essay.');
-        }
-      }
-
-      /**
        * Copy Chicago 18th Bibliography using iframe-compatible execCommand('copy')
        */
       function copyBibliography() {
@@ -1707,7 +1444,7 @@
         initScrollSpy();
         initMobileMenu();
 
-        // Delegated click handlers for poem labs, dossiers, modes & transliterations
+        // Delegated click handlers for poem labs, dossiers & transliterations
         document.addEventListener('click', function (event) {
           const phraseOrTab = event.target.closest(
             '.phrase-redacted, .phrase-restored, .redaction-bar-btn, .dossier-tab'
@@ -1731,15 +1468,6 @@
             return;
           }
 
-          const modeBtn = event.target.closest('.mode-btn');
-          if (modeBtn) {
-            const group = modeBtn.closest('[data-poem-modes]');
-            if (group) {
-              setPoemMode(group.getAttribute('data-poem-modes'), modeBtn.getAttribute('data-mode'));
-            }
-            return;
-          }
-
           const translitBtn = event.target.closest('.translit-toggle-btn');
           if (translitBtn) {
             const targetId = translitBtn.getAttribute('data-target');
@@ -1752,32 +1480,8 @@
           }
         });
 
-        // Essay Drawer & Print Buttons
-        const essayToggleBtn = document.getElementById('essay-toggle-btn');
-        const collapseEssayBtn = document.getElementById('collapse-essay-btn');
-        const printEssayHeaderBtn = document.getElementById('print-essay-header-btn');
-        const printEssayBtn = document.getElementById('print-essay-btn');
         const copyBibBtn = document.getElementById('copy-bib-btn');
 
-        if (essayToggleBtn) {
-          essayToggleBtn.addEventListener('click', function () {
-            const isExpanded = essayToggleBtn.getAttribute('aria-expanded') === 'true';
-            setEssayExpanded(!isExpanded);
-          });
-        }
-        if (collapseEssayBtn) {
-          collapseEssayBtn.addEventListener('click', function () {
-            setEssayExpanded(false);
-            const sec06 = document.getElementById('section-06');
-            if (sec06) sec06.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        }
-        if (printEssayHeaderBtn) {
-          printEssayHeaderBtn.addEventListener('click', triggerEssayPrint);
-        }
-        if (printEssayBtn) {
-          printEssayBtn.addEventListener('click', triggerEssayPrint);
-        }
         if (copyBibBtn) {
           copyBibBtn.addEventListener('click', copyBibliography);
         }
