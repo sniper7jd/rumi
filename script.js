@@ -297,38 +297,6 @@
       }
 
       /**
-       * Copy Chicago 18th Bibliography using iframe-compatible execCommand('copy')
-       */
-      function copyBibliography() {
-        try {
-          const items = Array.from(document.querySelectorAll('#bibliography-list h3, #bibliography-list li'))
-            .map(function (li) {
-              return li.textContent.replace(/\s+/g, ' ').trim();
-            })
-            .join('\n\n');
-
-          const tempArea = document.createElement('textarea');
-          tempArea.value = items;
-          tempArea.setAttribute('readonly', '');
-          tempArea.style.position = 'fixed';
-          tempArea.style.left = '-9999px';
-          document.body.appendChild(tempArea);
-          tempArea.select();
-          const copied = document.execCommand('copy');
-          document.body.removeChild(tempArea);
-
-          if (copied) {
-            showToast('Chicago 18th bibliography copied to clipboard.');
-          } else {
-            showToast('Select the bibliography entries to copy manually.');
-          }
-        } catch (err) {
-          console.error('Clipboard copy failed:', err);
-          showToast('Unable to access clipboard automatically.');
-        }
-      }
-
-      /**
        * Boot All Interactive Modules on DOMContentLoaded
        */
       function initApp() {
@@ -373,11 +341,6 @@
           }
         });
 
-        const copyBibBtn = document.getElementById('copy-bib-btn');
-
-        if (copyBibBtn) {
-          copyBibBtn.addEventListener('click', copyBibliography);
-        }
       }
 
       if (document.readyState === 'loading') {
