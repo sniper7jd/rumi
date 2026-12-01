@@ -196,6 +196,7 @@
           'section-03',
           'section-04',
           'section-05',
+          'section-06',
           'section-07',
         ];
         const sections = sectionIds
@@ -235,6 +236,14 @@
           }
 
           setActiveLink(currentId);
+        }
+
+        const writeUpLink = document.querySelector('#section-06 a');
+        if (writeUpLink) {
+          writeUpLink.addEventListener('pointerenter', function () {
+            setActiveLink('section-06');
+          });
+          writeUpLink.addEventListener('pointerleave', updateActiveFromScroll);
         }
 
         let ticking = false;
