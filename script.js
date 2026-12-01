@@ -219,6 +219,8 @@
           });
         }
 
+        let hoveredSectionId = null;
+
         function updateActiveFromScroll() {
           const scrollPosition = window.scrollY + 150;
           let currentId = sectionIds[0];
@@ -235,15 +237,19 @@
             currentId = 'section-07';
           }
 
-          setActiveLink(currentId);
+          setActiveLink(hoveredSectionId || currentId);
         }
 
         const writeUpLink = document.querySelector('#section-06 a');
         if (writeUpLink) {
           writeUpLink.addEventListener('pointerenter', function () {
+            hoveredSectionId = 'section-06';
             setActiveLink('section-06');
           });
-          writeUpLink.addEventListener('pointerleave', updateActiveFromScroll);
+          writeUpLink.addEventListener('pointerleave', function () {
+            hoveredSectionId = null;
+            updateActiveFromScroll();
+          });
         }
 
         let ticking = false;
